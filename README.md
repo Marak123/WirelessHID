@@ -109,18 +109,18 @@ No dongle yet? Run `python run_client_tester.py` to try the host pipeline agains
 ## How it works
 
 ```
-┌───────────────────────────┐   BLE (primary) / Wi‑Fi TCP (fallback)   ┌────────────────────────────┐
-│ Your laptop (host app)     │  ─────────────────────────────────────►  │ ESP32‑S3 dongle (firmware)  │
-│ • WinAPI keyboard/mouse    │   WireHID line protocol (K/m/b/w/P/R)     │ • TinyUSB HID keyboard+mouse│
-│   hooks (native DLL)       │                                           │ • BLE GATT (Nordic UART)    │
-│ • per‑monitor overlay      │                                           │ • Wi‑Fi SoftAP + TCP server │
-│ • clipboard → typed paste  │                                           │ • ST7735 status screen      │
-└───────────────────────────┘                                           └──────────────┬─────────────┘
-                                                                                        │ USB HID
-                                                                                        ▼
-                                                                            ┌────────────────────────┐
-                                                                            │ Target PC (no software)│
-                                                                            └────────────────────────┘
+┌───────────────────────────┐   BLE (primary) / Wi‑Fi TCP (fallback)   ┌──────────────────────────────┐
+│ Your laptop (host app)    │  ─────────────────────────────────────►  │ ESP32‑S3 dongle (firmware)   │
+│ • WinAPI keyboard/mouse   │   WireHID line protocol (K/m/b/w/P/R)    │ • TinyUSB HID keyboard+mouse │
+│   hooks (native DLL)      │                                          │ • BLE GATT (Nordic UART)     │
+│ • per‑monitor overlay     │                                          │ • Wi‑Fi SoftAP + TCP server  │
+│ • clipboard → typed paste │                                          │ • ST7735 status screen       │
+└───────────────────────────┘                                          └──────────────┬───────────────┘
+                                                                                      │ USB HID
+                                                                                      ▼
+                                                                          ┌─────────────────────────┐
+                                                                          │ Target PC (no software) │
+                                                                          └─────────────────────────┘
 ```
 
 The host captures input with low‑level Windows hooks, encodes each event as a compact line (`m,dx,dy` for mouse, `K,down,usage,mod` for keys, …), batches them and streams them to the dongle, which replays them as USB HID reports. Details and the message table are in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
