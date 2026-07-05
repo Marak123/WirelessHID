@@ -1,0 +1,44 @@
+# ===== Python / host-app =====
+__pycache__/
+*.py[cod]
+host-app/build/
+host-app/dist/
+host-app/release/
+host-app/WireHIDHost-deployment.zip
+host-app/runtime/logs/
+host-app/runtime/native/
+host-app/runtime/package-assets/
+host-app/runtime/settings.json
+host-app/runtime/*.ico
+host-app/runtime/tray-icons/
+
+# ===== ESP-IDF / firmware =====
+firmware/build/
+firmware/build-adb/
+firmware/out/
+firmware/managed_components/
+firmware/sdkconfig.old
+firmware/sdkconfig.adb.old
+
+# ===== machine-specific ESP-IDF environment =====
+# Copy IDF_Powershell_Profile.example.ps1 to IDF_Powershell_Profile.ps1
+# and adjust the paths to your ESP-IDF installation.
+IDF_Powershell_Profile.ps1
+
+# ===== local reference material (not published) =====
+# Copy of the LilyGO T-Dongle-S3 vendor repo - see the link in README instead.
+docs/reference/OriginalFirmwareFor_PocketDongleS3/
+# Seller's full Arduino demo package (~600 MB of third-party code); only the pinout PDF is kept.
+docs/reference/Pinout_From_Seller/Pocket-Dongle-S3-0.96/
+# Personal debug logs pulled from the dongle's microSD card.
+docs/reference/logs_from_microSD/
+
+# ===== release packaging =====
+release-artifacts/
+
+# ===== IDE / OS noise =====
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.log

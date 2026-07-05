@@ -1,0 +1,21 @@
+menu "WireHID"
+
+    config WIREHID_ENABLE_ADB_BRIDGE
+        bool "Enable ADB wireless bridge firmware mode"
+        default n
+        help
+            Enables the optional ADB bridge runtime. In this mode the ESP32-S3
+            switches the native USB controller to USB Host and tunnels the
+            Android ADB bulk interface over Wi-Fi to the Windows host app.
+
+    config WIREHID_ADB_TCP_PORT
+        int "ADB bridge TCP tunnel port"
+        depends on WIREHID_ENABLE_ADB_BRIDGE
+        default 5039
+        range 1024 65535
+        help
+            TCP port exposed by the dongle in ADB Bridge mode. The Windows
+            host app connects to this port and exposes a local adb-compatible
+            proxy endpoint for adb.exe.
+
+endmenu
